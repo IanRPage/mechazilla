@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 int main() {
-    printf("MECHAZILLAAAAAAA\n");
+    printf("MECHAZILLAAAAAA\n");
 
     return 0;
 }

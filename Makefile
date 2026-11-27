@@ -1,20 +1,32 @@
-BUILD_DIR := build
-OBJ_DIR := ${BUILD_DIR}/obj
+BUILD_DIR   := build
+OBJ_DIR     := ${BUILD_DIR}/obj
+TARGET      := ${BUILD_DIR}/mechazilla
 
-TARGET := mechazilla
-OBJS := main.o
+SRC_DIR     := src
+INCLUDE_DIR := include
 
-CFLAGS := -Wall -Wextra -std=c17
+SRCS        := ${shell find ${SRC_DIR} -name '*.c'}
+OBJS        := ${patsubst ${SRC_DIR}/%.c,${OBJ_DIR}/%.o,${SRCS}}
+DEPS        := ${patsubst ${OBJ_DIR}/%.o,${OBJ_DIR}/%.d,${OBJS}}
 
-all: build ${OBJS}
-	${CC} ${CFLAGS} ${OBJ_DIR}/${OBJS} -o ${BUILD_DIR}/${TARGET}
+CFLAGS      := -I${INCLUDE_DIR} -Wall -Wextra -std=c17 -MMD -MP
 
-build:
-	mkdir -p ${BUILD_DIR}
-	mkdir -p ${OBJ_DIR}
+all: ${TARGET}
 
-${OBJS}: %.o: %.c
-	${CC} -c $^ -o ${OBJ_DIR}/$@
+${TARGET}: ${OBJS}
+	@mkdir -p ${@D}
+	${CC} ${LDFLAGS} $^ -o $@
+
+${OBJ_DIR}/%.o: ${SRC_DIR}/%.c
+	@mkdir -p ${@D}
+	${CC} ${CFLAGS} -c $< -o $@
+
+run: ${TARGET}
+	@./${TARGET}
 
 clean:
-	rm ${OBJ_DIR}/*.o
+	rm -rf ${BUILD_DIR}/*
+
+.PHONY: all run clean
+
+-include ${DEPS}
