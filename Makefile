@@ -10,6 +10,7 @@ OBJS        := ${patsubst ${SRC_DIR}/%.c,${OBJ_DIR}/%.o,${SRCS}}
 DEPS        := ${patsubst ${OBJ_DIR}/%.o,${OBJ_DIR}/%.d,${OBJS}}
 
 CFLAGS      := -I${INCLUDE_DIR} -Wall -Wextra -std=c17 -MMD -MP
+LDFLAGS     := -ldl -lpthread -lm
 
 all: ${TARGET}
 
