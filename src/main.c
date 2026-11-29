@@ -1,4 +1,5 @@
 #include "miniaudio/miniaudio.h"
+#include "utils.h"
 
 #include <stdio.h>
 
@@ -13,7 +14,10 @@ int main() {
         return -1;
     }
 
-    ma_engine_play_sound(&engine, "wtf-boom.wav", NULL);
+    char wav_fpath[PATH_SIZE];
+    wav_path(wav_fpath, sizeof(wav_fpath), "wtf-boom.wav");
+
+    ma_engine_play_sound(&engine, wav_fpath, NULL);
 
     printf("Press Enter to quit...");
     getchar();
