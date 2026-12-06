@@ -1,4 +1,11 @@
-BUILD_DIR   := build
+ifeq "${filter debug,${MAKECMDGOALS}}" "debug"
+	BUILD_DIR    := build/debug
+	EXTRA_CFLAGS := -g -O0 -DDEBUG
+else
+	BUILD_DIR    := build/release
+	EXTRA_CFLAGS := -O2
+endif
+
 OBJ_DIR     := ${BUILD_DIR}/obj
 TARGET      := ${BUILD_DIR}/mechazilla
 
@@ -9,10 +16,12 @@ SRCS        := ${shell find ${SRC_DIR} -name '*.c'}
 OBJS        := ${patsubst ${SRC_DIR}/%.c,${OBJ_DIR}/%.o,${SRCS}}
 DEPS        := ${patsubst ${OBJ_DIR}/%.o,${OBJ_DIR}/%.d,${OBJS}}
 
-CFLAGS      := -I${INCLUDE_DIR} -Wall -Wextra -std=c17 -MMD -MP
+CFLAGS      := -I${INCLUDE_DIR} -Wall -Wextra -std=c17 -MMD -MP ${EXTRA_CFLAGS}
 LDLIBS      := -ldl -lpthread -lm
 
-all: ${TARGET}
+release: ${TARGET}
+
+debug: ${TARGET}
 
 ${TARGET}: ${OBJS}
 	@mkdir -p ${@D}
@@ -26,8 +35,8 @@ run: ${TARGET}
 	@./${TARGET}
 
 clean:
-	rm -rf ${BUILD_DIR}/*
+	rm -rf build/*
 
-.PHONY: all run clean
+.PHONY: release debug run clean
 
 -include ${DEPS}

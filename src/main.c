@@ -1,28 +1,22 @@
+#include "audio.h"
 #include "miniaudio/miniaudio.h"
 #include "utils.h"
 
+#include <stdbool.h>
 #include <stdio.h>
 
 int main() {
     printf("MECHAZILAAAAAA\n");
 
-    ma_result result;
-    ma_engine engine;
+    // setup audio bank and preload it and sounds
+    AudioBank audio_bank;
+    audio_preload(&audio_bank);
 
-    result = ma_engine_init(NULL, &engine);
-    if (result != MA_SUCCESS) {
-        return -1;
-    }
+    // keystroke and audio playback loop
+    audio_play(&audio_bank, SND_ENTER, true);
 
-    char wav_fpath[PATH_SIZE];
-    wav_path(wav_fpath, sizeof(wav_fpath), "wtf-boom.wav");
-
-    ma_engine_play_sound(&engine, wav_fpath, NULL);
-
-    printf("Press Enter to quit...");
-    getchar();
-
-    ma_engine_uninit(&engine);
+    // cleanup
+    audio_cleanup(&audio_bank);
 
     return 0;
 }
