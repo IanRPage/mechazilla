@@ -1,0 +1,17 @@
+# for configuring any of the parts of New-Style mechazilla.service, look
+# through `man 5 systemd.service`
+
+[Unit]
+Description=Mechazilla sound daemon
+After=pipewire.service pipewire-pulse.service pulseaudio.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/mechazilla
+# need to figure out the below two
+# Restart=
+# RestartSec=
+# RestartSteps=
+
+[Install]
+WantedBy=default.target
