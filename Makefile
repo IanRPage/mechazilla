@@ -1,4 +1,7 @@
 ifeq "${filter debug,${MAKECMDGOALS}}" "debug"
+ifneq "${filter install,${MAKECMDGOALS}}" ""
+    ${error cannot combine debug and install}
+endif
 	BUILD_DIR    := build/debug
 	EXTRA_CFLAGS := -g -O0 -DDEBUG
 else
@@ -37,6 +40,19 @@ run: ${TARGET}
 clean:
 	rm -rf build/*
 
-.PHONY: release debug run clean
+install: release
+	install -Dm755 ${TARGET} "${HOME}/.local/bin/mechazilla"
+	install -Dm644 daemon/mechazilla.service "${HOME}/.config/systemd/user/mechazilla.service"
+	systemctl --user daemon-reload
+	systemctl --user enable mechazilla.service
+	systemctl --user restart mechazilla.service
+
+uninstall:
+	-systemctl --user disable --now mechazilla.service
+	rm -f "${HOME}/.local/bin/mechazilla"
+	rm -f "${HOME}/.config/systemd/user/mechazilla.service"
+	systemctl --user daemon-reload
+
+.PHONY: release debug run clean install uninstall
 
 -include ${DEPS}
