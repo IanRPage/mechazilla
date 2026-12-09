@@ -17,7 +17,6 @@ int input_loop(AudioBank* audio_bank) {
     int fd = open("/dev/input/event3", O_RDONLY);
     if (fd < 0) {
         fprintf(stderr, "mechazilla: failed to open input device\n");
-        audio_cleanup(audio_bank);
         return 1;
     }
 

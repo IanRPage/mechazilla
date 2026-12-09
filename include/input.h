@@ -3,8 +3,6 @@
 
 #include "audio.h"
 
-#include <stdbool.h>
-
 /*
  * `input_loop` is the main keyboard input loop that runs inside `src/main.c`.
  * It receives `audio_bank`, type `AudioBank*` (refer to `inlcude/audio.h`),
