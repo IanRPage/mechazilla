@@ -5,6 +5,14 @@
 
 #include <stdbool.h>
 
+/*
+ * `SoundId` enum assigns ordinal values to the distinct sounds different keys
+ * can make.
+ *
+ * `SND_GENERIC_X` is for any keystroke that's not Backspace, Enter,
+ * Shift, Space, and Tab. And there's 4 to support a bit of randomization when
+ * pressing a key.
+ */
 typedef enum {
     SND_BACKSPACE = 0,
     SND_ENTER,
